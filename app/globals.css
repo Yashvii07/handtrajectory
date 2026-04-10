@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+/* Tailwind v4 theme tokens */
+@theme {
+  --color-cyber-bg:     #050507;
+  --color-cyber-dark:   #0b0b0f;
+  --color-cyber-purple: #9b30ff;
+  --color-cyber-blue:   #00cfff;
+  --color-cyber-pink:   #ff2d78;
+  --color-cyber-cyan:   #00ffe0;
+  --color-cyber-glow:   #7b2fff;
+
+  --font-family-mono:    'JetBrains Mono', monospace;
+  --font-family-display: 'Orbitron', sans-serif;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   GLOBAL RESET & BASE
+───────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cyber-bg: #050507;
+  --cyber-dark: #0b0b0f;
+  --cyber-purple: #9b30ff;
+  --cyber-blue: #00cfff;
+  --cyber-pink: #ff2d78;
+  --cyber-cyan: #00ffe0;
+  --cyber-glow: #7b2fff;
+  --font-display: 'Orbitron', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--cyber-bg);
+  color: #fff;
+  font-family: var(--font-mono);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   GLASSMORPHISM UTILITY
+───────────────────────────────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(155, 48, 255, 0.04);
+}
+
+.glass-strong {
+  background: rgba(10, 10, 18, 0.7);
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  border: 1px solid rgba(155, 48, 255, 0.2);
+  box-shadow: 0 8px 48px rgba(0, 0, 0, 0.7), 0 0 32px rgba(155, 48, 255, 0.1);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   NEON GLOW TEXT
+───────────────────────────────────────────────────────────── */
+.neon-text {
+  text-shadow:
+    0 0 6px currentColor,
+    0 0 12px currentColor,
+    0 0 24px currentColor;
+}
+
+.neon-purple { color: var(--cyber-purple); }
+.neon-blue   { color: var(--cyber-blue); }
+.neon-pink   { color: var(--cyber-pink); }
+.neon-cyan   { color: var(--cyber-cyan); }
+
+/* ─────────────────────────────────────────────────────────────
+   LOADING SCREEN
+───────────────────────────────────────────────────────────── */
+@keyframes loading-bar {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+@keyframes float-up {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes energy-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.05); }
+}
+
+@keyframes scan-line {
+  0%   { top: -2px; }
+  100% { top: 100%; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  0%, 70% { opacity: 1; }
+  100%     { opacity: 0; }
+}
+
+@keyframes spin-glow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   MODE BUTTON
+───────────────────────────────────────────────────────────── */
+.mode-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255,255,255,0.5);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  min-width: 64px;
+}
+
+.mode-btn:hover {
+  color: rgba(255,255,255,0.9);
+  background: rgba(155, 48, 255, 0.12);
+  border-color: rgba(155, 48, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.mode-btn.active {
+  color: #fff;
+  background: rgba(155, 48, 255, 0.25);
+  border-color: rgba(155, 48, 255, 0.6);
+  box-shadow: 0 0 16px rgba(155, 48, 255, 0.4), inset 0 0 12px rgba(155, 48, 255, 0.1);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   TOGGLE BUTTON
+───────────────────────────────────────────────────────────── */
+.toggle-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toggle-btn:hover {
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+}
+
+.toggle-btn.on {
+  border-color: rgba(0, 207, 255, 0.5);
+  color: var(--cyber-blue);
+  background: rgba(0, 207, 255, 0.08);
+  box-shadow: 0 0 10px rgba(0, 207, 255, 0.2);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   RECORD BUTTON
+───────────────────────────────────────────────────────────── */
+@keyframes recording-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(255, 45, 120, 0.6); }
+  50%       { box-shadow: 0 0 24px rgba(255, 45, 120, 1), 0 0 48px rgba(255, 45, 120, 0.4); }
+}
+
+.record-btn-active {
+  animation: recording-pulse 1s ease-in-out infinite;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SCROLLBAR (minimal)
+───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--cyber-purple); border-radius: 2px; }
